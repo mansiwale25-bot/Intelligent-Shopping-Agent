@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>AI Shopping Agent</title><style>
+body{font-family:Arial;background:#f4f4f4;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 10px #ccc;width:350px}input,button{width:100%;padding:10px;margin:8px 0}#out{margin-top:10px;font-weight:bold;color:#2c3e50}</style></head><body>
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "a1626b74a9df4250ac8d84e33762faee_b5eb533d-3253-4f8a-94cb-a67f65f2c179",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/a1626b74a9df4250ac8d84e33762faee:b5eb533d-3253-4f8a-94cb-a67f65f2c179::",
+    chatOptions: {
+        agentId: "435c511f-3633-40c1-ab00-eda6935e2b30", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+<div class="box"><h2>🛒 AI Shopping Agent</h2><input id="q" placeholder="e.g. Best laptop under $1000"><button onclick="shop()">Ask AI</button><div id="out"></div></div><script>function shop(){let q=document.getElementById('q').value.toLowerCase(),r='';if(q.includes('laptop'))r='💻 Recommendation: ASUS Vivobook, Lenovo IdeaPad, Acer Aspire.';else if(q.includes('phone'))r='📱 Recommendation: Samsung Galaxy A56, Google Pixel 9a, iPhone 16e.';else if(q.includes('headphone'))r='🎧 Recommendation: Sony WH-1000XM6, Bose QC Ultra.';else r='🤖 Tell me your budget and category for a personalized recommendation.';document.getElementById('out').innerHTML=r;}</script></body></html>
